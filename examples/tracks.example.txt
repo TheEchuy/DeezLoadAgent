@@ -1,0 +1,7 @@
+# Пример входного списка треков DeezLoadAgent
+# Поддерживаются оба порядка и разделители " - " / " – "
+Bohemian Rhapsody - Queen
+Queen - Bohemian Rhapsody
+Imagine – John Lennon
+Stairway to Heaven - Led Zeppelin
+Michael Jackson – Billie Jean
