@@ -177,6 +177,49 @@ DeezLoadAgent/
 └── README.md
 ```
 
+## Публикация на GitHub
+
+Репозиторий уже инициализирован локально (первый коммит `feat: initial
+DeezLoadAgent CLI implementation`). Публикация выполняется **вручную** — утилита
+[`gh`](https://cli.github.com/) не установлена автоматически.
+
+### Вариант A — через GitHub CLI (`gh`)
+
+```bash
+# 1. Установить gh (Windows, winget)
+winget install --id GitHub.cli
+
+# 2. В каталоге проекта
+cd DeezLoadAgent
+
+# 3. Авторизоваться (откроется браузер / потребуется токен)
+gh auth login
+
+# 4. Создать публичный репозиторий и запушить текущую ветку
+gh repo create DeezLoadAgent --public --source=. --remote=origin --push \
+  --description "CLI tool: get Deezer share links for a list of tracks (Song - Artist)"
+
+# 5. Проверить результат
+gh repo view --web
+```
+
+### Вариант B — без `gh` (только git)
+
+Создайте пустой репозиторий `DeezLoadAgent` на GitHub через веб-интерфейс, затем:
+
+```bash
+cd DeezLoadAgent
+git remote add origin https://github.com/<USER>/DeezLoadAgent.git
+git branch -M main
+git push -u origin main
+```
+
+Замените `<USER>` на ваш GitHub-логин. Проверьте, что репозиторий **публичный**
+(Settings → General → Danger Zone → Change visibility).
+
+Полные пошаговые инструкции, включая проверку visibility — в
+[`PUBLISH.md`](PUBLISH.md).
+
 ## Лицензия
 
 MIT.
