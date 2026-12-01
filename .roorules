@@ -1,0 +1,178 @@
+# Global Rules for All Modes
+
+---
+
+## Commit Message Format
+
+Use [Conventional Commits](https://www.conventionalcommits.org/) format.
+
+### Structure
+
+```
+<type>(<scope>): <subject>
+
+[optional body]
+```
+
+### Types
+
+| Type | Description | Example |
+|------|-------------|---------|
+| `feat` | New feature | `feat(auth): add OAuth login` |
+| `fix` | Bug fix | `fix(api): handle null response` |
+| `docs` | Documentation | `docs: update API readme` |
+| `refactor` | Code change (no feature/fix) | `refactor: extract validation` |
+| `test` | Adding tests | `test: add auth unit tests` |
+| `chore` | Maintenance | `chore: update dependencies` |
+| `perf` | Performance improvement | `perf: cache user queries` |
+| `style` | Formatting only | `style: fix indentation` |
+
+### Rules
+
+- Lowercase, no period at end
+- Imperative mood: "add" not "added" or "adds"
+- Max 50 characters in subject
+- Complete the sentence: "This commit will..."
+
+---
+
+## Git Workflow
+
+### Branch Naming
+
+```
+<type>/<short-description>
+```
+
+| Type | Purpose | Example |
+|------|---------|---------|
+| `feature/` | New functionality | `feature/user-auth` |
+| `fix/` | Bug fixes | `fix/login-redirect` |
+| `refactor/` | Code improvement | `refactor/api-layer` |
+| `hotfix/` | Urgent fix | `hotfix/payment-crash` |
+| `docs/` | Documentation | `docs/api-readme` |
+| `test/` | Test additions | `test/auth-coverage` |
+
+### Rules
+
+- Lowercase, hyphens for spaces
+- Include ticket number if applicable: `feature/AUTH-123-oauth`
+- PRs: < 400 lines ideal, max 1000 lines
+- Never force push to `main`
+- Never commit secrets or credentials
+
+### Before Committing
+
+1. Run tests
+2. Run linter
+3. Review changes: `git diff --staged`
+
+### For git operations (commit messages, merge conflicts, cherry-pick, stash)
+
+Use `.roo/skills/git-helper/SKILL.md`
+
+---
+
+## Testing Standards
+
+### Test Pyramid
+
+- **Unit tests**: Fast, isolated, many — most of your tests
+- **Integration tests**: Test modules together — some
+- **E2E tests**: Critical user paths only — few
+
+### Test Structure (AAA)
+
+```typescript
+it('should calculate total with discount', () => {
+  // Arrange
+  const cart = new Cart();
+  cart.addItem({ price: 100, quantity: 2 });
+
+  // Act
+  const total = cart.calculateTotal(0.1);
+
+  // Assert
+  expect(total).toBe(180);
+});
+```
+
+### Always Test
+
+- Public APIs and functions
+- Business logic
+- Edge cases and error handling
+- Data transformations
+
+### Don't Test
+
+- Private methods (test through public API)
+- Framework/library code
+- Simple getters/setters
+
+### Mocking
+
+- Mock: external services, APIs, databases, time, randomness
+- Don't mock: code under test, simple pure functions
+
+---
+
+## Documentation Standards
+
+### When to Add JSDoc
+
+**Always document:**
+- Public APIs
+- Complex algorithms
+- Non-obvious business logic
+- Workarounds and hacks (with TODO)
+
+**Skip:**
+- Self-explanatory code
+- Private helper functions
+- Simple CRUD operations
+- Getters/setters
+
+### Format
+
+```typescript
+/**
+ * Authenticates user with email and password.
+ *
+ * @param email - User's email address
+ * @param password - Plain text password
+ * @returns User object with session token
+ * @throws {AuthError} If credentials are invalid
+ */
+async function login(email: string, password: string): Promise<AuthResult>
+```
+
+### For project documentation structure
+
+Use `.roo/skills/docs/SKILL.md`
+
+---
+
+## Security Rules (Critical)
+
+### NEVER
+
+- ❌ Commit secrets/API keys/tokens to git
+- ❌ Use `eval()` or `Function()` on user input
+- ❌ Store passwords in plain text (use bcrypt/argon2)
+- ❌ Concatenate SQL strings (use parameterized queries)
+- ❌ Trust client-side validation alone
+
+### ALWAYS
+
+- ✅ Validate all user input on server
+- ✅ Use HTTPS in production
+- ✅ Add `.env` to `.gitignore`
+
+### MUST read `.roo/skills/security-guidelines/SKILL.md` when
+
+- Implementing authentication/authorization
+- Creating API endpoints
+- Handling user input or file uploads
+- Working with sensitive data (passwords, PII, payment info, tokens)
+- Implementing sessions or cookies
